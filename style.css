@@ -1,0 +1,134 @@
+:root {
+  --bg-color: #000000;
+  --display-color: #ffffff;
+
+  --btn-num-bg: #333333;
+  --btn-num-text: #ffffff;
+
+  --btn-op-bg: #ff9f0a;
+  --btn-op-text: #ffffff;
+
+  --btn-fn-bg: #a5a5a5;
+  --btn-fn-text: #000000;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--bg-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  /* Prevent touching edges on mobile */
+}
+
+.calculator {
+  width: 100%;
+  max-width: 400px;
+  /* Slightly wider for better proportions */
+  display: flex;
+  flex-direction: column;
+  /* Allow it to shrink */
+  min-width: 280px;
+}
+
+.display {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding: 0 10px 10px 10px;
+  min-height: 25vh;
+  /* Responsive height */
+  max-height: 150px;
+  margin-bottom: 0;
+}
+
+.text {
+  color: var(--display-color);
+  font-size: clamp(3rem, 15vw, 5rem);
+  /* Responsive font size */
+  font-weight: 300;
+  line-height: 1;
+  word-break: break-all;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding-bottom: constant(safe-area-inset-bottom);
+  /* iOS safe area */
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.btn {
+  background: var(--btn-num-bg);
+  color: var(--btn-num-text);
+  border: none;
+  font-size: clamp(1.5rem, 8vw, 2.2rem);
+  /* Scale button text */
+  width: 100%;
+  /* Fill grid cell */
+  aspect-ratio: 1;
+  /* Keep it circular */
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: filter 0.2s;
+  user-select: none;
+  /* Remove fixed dimensions */
+}
+
+.btn:active {
+  filter: brightness(130%);
+}
+
+.fn {
+  background: var(--btn-fn-bg);
+  color: var(--btn-fn-text);
+  font-size: clamp(1.3rem, 7vw, 1.9rem);
+  font-weight: 500;
+}
+
+.operator {
+  background: var(--btn-op-bg);
+  color: var(--btn-op-text);
+  font-size: clamp(1.5rem, 8vw, 2.5rem);
+  font-weight: 500;
+  padding-bottom: 5px;
+  /* Visual adjustment */
+}
+
+/* Specific button styles */
+.zero {
+  grid-column: span 2;
+  border-radius: 999px;
+  /* Pill shape relative to height */
+  aspect-ratio: auto;
+  /* Override 1:1 for zero */
+  height: 100%;
+  /* Match height of other buttons in the row */
+  justify-content: flex-start;
+  padding-left: 28px;
+}
+
+/* Mobile small screen adjustments */
+@media (max-width: 350px) {
+  .buttons {
+    gap: 10px;
+  }
+
+  .display {
+    min-height: 20vh;
+  }
+}
